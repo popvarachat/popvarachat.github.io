@@ -85,9 +85,9 @@
       "all_without_assignment": 49,
       "open_without_assignment": 40,
       "overdue_open": 21,
-      "open_due_today": 1,
+      "open_due_today": 0,
       "open_without_due_date": 3,
-      "checked_at": "2026-12-03T02:12:04.243982+00:00",
+      "checked_at": "2026-12-04T02:12:15.653884+00:00",
       "details_checked": 52,
       "details_unavailable": 0,
       "basis": "Planner plan tasks via Microsoft Graph; no task names or owners published."
