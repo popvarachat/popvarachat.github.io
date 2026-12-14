@@ -1,11 +1,11 @@
 {
   "schema": "ERP_15_NODE_RECOVERY_STATUS_V1",
   "cloudflare_d1": {
-    "status": "SUCCESS",
-    "last_attempt_at_utc": "2026-12-09T01:30:12.8459920Z",
+    "status": "FAILED",
+    "last_attempt_at_utc": "2026-12-14T01:30:04.7560739Z",
     "next_retry_utc": null
   },
-  "snapshot_build_at_utc": "2026-12-09T01:37:05+00:00",
+  "snapshot_build_at_utc": "2026-12-14T02:57:54+00:00",
   "source_business_snapshot": "2026-11-11",
   "business_certified": false,
   "preservation": "CLOUDFLARE_R2_PRIVATE_DPAPI_AES256_GCM_VERIFIED",
