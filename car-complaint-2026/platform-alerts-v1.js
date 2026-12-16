@@ -43,7 +43,7 @@ function buildAlerts(){
  const qcMissing=Number(P.secondary_report?.qc_pass_without_evidence_link ?? sv.qc_pass_reported ??0);
  if(qcMissing>0){
   put("QC-CLAIM","high","Evidence Gap",
-   "QC รายงาน PASS "+qcMissing+" เคส แต่ยังไม่มี Link/Record ของผลสุ่มงานจริงครบ",
+   "จากรอบทวนสอบเดิม QC รายงาน PASS "+qcMissing+" เคส โดยยังไม่ได้ยืนยัน Link/Record ที่ครบในชุดหลักฐานที่ตรวจ",
    "QC / Process Owner","8.6, 9.1, 10.2",
    "เชื่อม WO/LOT, วันตรวจ, จำนวนที่สุ่ม, ผู้ตรวจ และ WI/FORM ฉบับใช้งาน",
    "Objective inspection records + sample/exposure",8,null,qcMissing);
@@ -181,7 +181,7 @@ function render(){
  ' · DONE '+e(ing.owner_reported_done_count??"—")+' / ยังไม่ระบุ DONE '+e(ing.owner_status_pending_count??"—")+
  ' · KPI ต้องยืนยันแยก</small></div>'+
  '<div class="ptk-alert-notice"><b>การตัดสิน:</b> Evidence Gap / Potential Nonconformity เท่านั้น ไม่สรุปเป็น Official NC จนกว่า Auditor/QMR จะตรวจ'+
- ' · CAR 32/32 และ Attachment 91/91 เป็น Traceability QA ไม่ใช่ผลป้องกันซ้ำ</div>'+
+ ' · CAR 32/32 และ Attachment 91/91 เป็นผลตรวจรอบเดิม ไม่ใช่การตรวจฉบับล่าสุดหรือผลป้องกันซ้ำ</div>'+
  ((P.ingestion?.unclassified_case_ids||[]).length?
  '<div class="ptk-intake-inbox"><b>New Complaint Intake · รอจำแนกและเชื่อม CAR</b>'+
  (P.ingestion.unclassified_case_ids||[]).map(id=>
@@ -192,9 +192,9 @@ function render(){
  ['all','critical','high','medium'].map(k=>'<button type="button" data-ptk-filter="'+k+'" class="'+(selected===k?"active":"")+'">'+
  e(k==="all"?"ทั้งหมด":k.toUpperCase())+'</button>').join("")+'</div>'+
  '<div id="ptkAlertList"></div>'+
- '<div class="ptk-alert-foot">ข้อมูลอ้างอิง: Source Assurance '+e(S.assessed_at||"—")+
- ' · ต้นทาง SharePoint '+e((S.live_register_modified_at||"").slice(0,10))+
- ' · เจ้าภาพแก้ไฟล์ต้นฉบับและรับรองผลเอง · รายการจะคำนวณใหม่เมื่อมีการเผยแพร่ Snapshot ชุดใหม่</div></div>';
+ '<div class="ptk-alert-foot">SharePoint ล่าสุด '+e(String(ing.last_source_snapshot||"").slice(0,10))+
+ ' · แหล่งหลักฐาน CAR/WC ตรวจล่าสุด '+e(S.assessed_at||"รอตรวจรอบใหม่")+
+ ' · เจ้าภาพแก้ไฟล์ต้นฉบับและ QMR รับรองผลเอง · Alerts ผสมข้อมูลปัจจุบันและรายการรอทวนสอบจากรอบก่อน</div></div>';
  renderRows();
 }
 function showPendingDossier(id){
