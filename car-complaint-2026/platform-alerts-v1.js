@@ -72,10 +72,10 @@ function buildAlerts(){
    "พิจารณา G1–G5 ทีละเคสหลังมี Objective Record และช่วงติดตาม",
    "Signed QMR decision + post-change recurrence data",7,null,cases.length-qmr);
  }
- const kpi=Number(sv.kpi_preliminary),target=Number(sv.target);
+ const kpi=Number(P.ingestion?.confirmed_complaint_count||sv.kpi_preliminary),target=Number(sv.target);
  if(Number.isFinite(kpi)&&Number.isFinite(target)&&kpi>target){
   put("KPI-PTK06","high","Performance",
-   "PTK_06 ฐานตรวจเดิม "+kpi+" เทียบเป้า "+target+" ("+(kpi-target)+" เคส) · ยอดล่าสุดต้องรอ QMR รับรองหลัง Summary26/ทะเบียนกระทบยอด",
+   "จำนวน Complaint รวม "+kpi+" เรื่อง เทียบเป้าหมายไม่เกิน "+target+" เรื่อง (เกิน "+(kpi-target)+" เรื่อง) ตาม Summary26 ที่ยืนยันแล้ว",
    "QMR / MD / Process Owners","9.1.2, 9.1.3, 9.3",
    "ทบทวน Pareto สาเหตุข้ามฝ่าย วาง Preventive Control และรับรองเกณฑ์นับ",
    "Approved KPI rule + action effectiveness trend",7,null,kpi-target);
@@ -101,7 +101,7 @@ function buildAlerts(){
     :Number.isFinite(reported)
     ?"Summary26 "+reported+" เรื่อง / ทะเบียน "+registered+" เรื่อง (ต่าง "+diff+")"+(monthText?" · "+monthText:"")
     :"Complaint Intake มี "+n+" แถวที่ต้องทวนสอบ หรือ PMO กับทะเบียนยังไม่กระทบยอด";
-  put("INTAKE-SOURCE-QUALITY","high","Confirmed Count · Linkage Pending",message,
+  put("INTAKE-SOURCE-QUALITY",sourceTotalConfirmed?"medium":"high",sourceTotalConfirmed?"CAR Detail Linkage":"Source Data Check",message,
     "CXD / Sale Support / DCC / QMR","7.5, 8.2.1, 9.1.3",
     sourceTotalConfirmed
     ?"ยอด 16 ได้รับการยืนยันแล้ว: ค้นหารายการที่เพิ่มเดือนธันวาคมจากต้นทาง ลงทะเบียนเหตุการณ์จริง เชื่อม CAR/Owner/SLA แล้วอัปเดตความเชื่อมโยงโดยไม่สร้างหลักฐานสมมติ"
@@ -131,30 +131,21 @@ window.PTK_BUILD_ALERTS=buildAlerts;
 function updateSourceBanner(){
  const note=document.querySelector(".source-sync-note"),feed=P.ingestion||{};
  if(!note||!feed.last_source_snapshot)return;
- const sourceDate=String(feed.last_source_snapshot).slice(0,10);
- const summary=Number(feed.summary26_reported_count),register=Number(feed.register_count||0);
- const confirmed=Number(feed.confirmed_complaint_count||0);
- const hasSummary=Number.isFinite(summary),delta=hasSummary?summary-register:0;
- const hasConfirmed=confirmed>0 && confirmed===summary;
- const total=hasConfirmed?confirmed:(hasSummary?summary:register);
- const stillUnlinked=hasConfirmed?Number(feed.confirmed_unlinked_case_count||0):Math.max(0,delta);
- const approved=feed.source_quality_status==="RECONCILED"&&delta===0;
+ const src=JSON.parse(document.getElementById("pmo-data")?.textContent||"{}");
+ const total=Number(src.actual_cases_total||feed.confirmed_complaint_count||0);
+ const weighted=Number(src.allocation_equivalent_total||0);
+ const sourceDate=String(src.source_updated_at||feed.last_source_snapshot).slice(0,10);
  const countEl=document.querySelector(".brand .kpis .kpi:first-child b");
  if(countEl)countEl.textContent=String(total);
  const countLabel=document.querySelector(".brand .kpis .kpi:first-child span");
- if(countLabel)countLabel.textContent=hasConfirmed?"ยอด Complaint รวม":"ยอดจาก Summary26";
+ if(countLabel)countLabel.textContent="Complaint รวมปี 2569";
  const title=document.getElementById("pageTitle");
- if(title && title.textContent.includes("15 เหตุการณ์ติดตาม"))title.textContent=total+" เรื่องทั้งหมด · รายเคส "+register+" · รอเชื่อม "+stillUnlinked;
- note.innerHTML='<b>COMPLAINT 2569 · '+e(total)+' เรื่อง'+(hasConfirmed?' (QMR ยืนยันยอดรวมแล้ว)':' (รอรับรอง)')+'</b>'+
-  '<div>SharePoint '+e(sourceDate)+' · รายการที่มีรายละเอียดในทะเบียน <strong>'+e(register)+
-  '</strong> · Summary26 <strong>'+e(hasSummary?summary:"รอตรวจ")+'</strong></div>'+
-  '<div>'+(hasConfirmed?'ยอดรวมยืนยันแล้ว · ':'')+'รอเชื่อมข้อมูลเคส'+(feed.confirmed_unlinked_month===12?'เดือนธันวาคม ':' ')+
-  '<strong>'+e(stillUnlinked)+' เรื่อง</strong> · '+(approved?'ครบ':'ทะเบียน/การจัดสรรยังไม่กระทบยอด')+'</div>'+
-  '<div>สถานะ DONE ในทะเบียน '+e(feed.owner_reported_done_count??"—")+
-  ' / ยังไม่ระบุ DONE '+e(feed.owner_status_pending_count??"—")+
-  ' · ไม่ใช่ผล QMR Effectiveness</div>'+
-  '<div>หลักฐาน CAR 32/32 และไฟล์แนบ 91/91 ตรวจเมื่อ 19 พ.ย. · ยังต้องตรวจความครบถ้วนของรายการที่เพิ่มใหม่</div>'+
-  '<div>การยืนยันยอดรวมไม่ใช่การลงนามรับรอง CAR หรืออนุมัติเกณฑ์ KPI · ไฟล์ต้นฉบับยังไม่ถูกแก้ไข</div>';
+ if(title && title.textContent.includes("15 เหตุการณ์ติดตาม"))title.textContent="Complaint "+total+" เรื่อง · ปี 2569";
+ note.innerHTML='<b>COMPLAINT ปี 2569 · '+e(total)+' เรื่อง</b>'+
+  '<div>ตาม Summary26 / PMO · ข้อมูล SharePoint '+e(sourceDate)+'</div>'+
+  '<div>น้ำหนักรับผิดชอบรายฝ่ายรวม <strong>'+e(weighted.toFixed(2))+'</strong> เรื่องเทียบเท่า (ปัดเศษรวม '+e(total)+')</div>'+
+  '<div>แสดงสถิติรายเดือนและรายฝ่ายจากตารางเดียวกัน · คลิกเจาะ CAR เพื่อดูหลักฐานแต่ละกรณี</div>'+
+  '<div>จำนวน Complaint และผลรับรอง CAR Effectiveness เป็นคนละตัวชี้วัด</div>';
 }
 updateSourceBanner();
 const alertButton=document.getElementById('riskBtn');
@@ -195,18 +186,11 @@ function render(){
  '<div class="ptk-alert-body"><div class="ptk-alert-metrics">'+
  [['Open Findings',alerts.length],['Critical',n("critical")],['High',n("high")],['Affected items',impacted]].map(x=>
  '<div><small>'+e(x[0])+'</small><strong>'+e(x[1])+'</strong></div>').join("")+'</div>'+
- '<div class="ptk-data-compare"><b>'+(hasConfirmed?'QMR ยืนยันยอดรวม':'Source Reconciliation')+'</b>'+
- '<span>Complaint รวม '+e(hasConfirmed?confirmed:(Number.isFinite(nsum)?nsum:nreg))+' เรื่อง</span>'+
- '<span>ทะเบียนรายละเอียด '+e(nreg)+' เรื่อง</span>'+
- '<span>'+(hasConfirmed?'รอเชื่อมเคส':'ส่วนต่าง')+' '+e(hasConfirmed?pending:nDiff)+' เรื่อง</span>'+
- '<small>Snapshot '+e(String(ing.last_source_snapshot||"").slice(0,10))+
- ' · DONE '+e(ing.owner_reported_done_count??"—")+' / ยังไม่ระบุ DONE '+e(ing.owner_status_pending_count??"—")+
- ' · ยอดรวมไม่ใช่ผล QMR Effectiveness หรือการอนุมัติ KPI</small></div>'+
- (hasConfirmed && pending>0?
- '<div class="ptk-intake-inbox"><b>December Complaint · Verified Total, Detail Pending</b>'+
- '<span>ยอดรวมยืนยัน '+e(confirmed)+' เรื่อง · รายเคส 15 อยู่ในทะเบียน · อีก '+e(pending)+' เรื่องรอเลขเหตุการณ์/รายละเอียด/CAR</span>'+
- '<a href="https://github.com/popvarachat/practika-car-digital-twin/issues/9" target="_blank" rel="noopener noreferrer">ติดตามข้อมูลกับ CXD / DCC / PMO</a>'+
- '<small>ยังไม่กำหนดเลข CC-2026-016 หรือเลข CAR โดยเดา</small></div>':"")+
+ '<div class="ptk-data-compare"><b>SUMMARY26 · 2569</b>'+
+ '<span>Complaint รวม '+e(Number.isFinite(nsum)?nsum:nreg)+' เรื่อง</span>'+
+ '<span>ความรับผิดชอบ PMO '+e(Number(JSON.parse(document.getElementById("pmo-data")?.textContent||"{}").allocation_equivalent_total||0).toFixed(2))+' เรื่องเทียบเท่า</span>'+
+ '<span>เป้าหมาย ≤ '+e(S.source_verification?.target??10)+' เรื่อง</span>'+
+ '<small>ข้อมูลรายเดือนและรายฝ่ายตาม Summary26 · สัดส่วนปัดเศษก่อนรวม · CAR Evidence เป็นรายงานอีกส่วน ไม่ใช่ตัวหารของ Complaint</small></div>'+
  '<div class="ptk-alert-notice"><b>การตัดสิน:</b> Evidence Gap / Potential Nonconformity เท่านั้น ไม่สรุปเป็น Official NC จนกว่า Auditor/QMR จะตรวจ'+
  ' · CAR 32/32 และ Attachment 91/91 เป็นผลตรวจรอบเดิม ไม่ใช่การตรวจฉบับล่าสุดหรือผลป้องกันซ้ำ</div>'+
  ((P.ingestion?.unclassified_case_ids||[]).length?

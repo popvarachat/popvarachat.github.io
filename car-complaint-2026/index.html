@@ -556,14 +556,14 @@ html,body{background:var(--bg);color:var(--text)}body{font-family:Sarabun,Tahoma
 <div class="shell">
 <aside class="sidebar">
  <div class="brand"><div class="eyebrow">PRACTIKA · ISO 9001:2015 · QMR ANALYTICS · PUBLIC</div><h1>CAR / Complaint 2026</h1><div class="sub">QMR System Change · Workflow Intelligence</div>
- <div class="source-sync-note" role="status"><b>DATA CHECK · 19 พ.ย. 2569</b><div>ทะเบียนรวมและ Summary26 <strong>15 เหตุการณ์</strong> · PTK_06 เบื้องต้น 14 (ไม่รวม COO-073)</div><div>SharePoint ล่าสุด 17 พ.ย. · ตรวจข้อมูล 19 พ.ย. · 0 ใน Summary ยังต้องยืนยันความครบถ้วน</div><div>ตรวจ CAR PDF 32/32 และไฟล์แนบ 91/91 ผ่านตัวอ่านบน NB (QPFM-02-001 รอ DCC)</div><div>ผลป้องกันซ้ำยังต้องตรวจหลักฐานภาคสนามและ QMR อนุมัติ</div></div><div class="kpis"><div class="kpi"><b>15</b><span>เหตุการณ์</span></div><div class="kpi"><b>2</b><span>ยืนยัน WI ใหม่ (L2)</span></div><div class="kpi"><b>0</b><span>Effective Verified</span></div></div></div>
+ <div class="source-sync-note" role="status"><b>COMPLAINT 2569 · 16 เรื่อง (ตาม Summary26)</b><div>ยืนยันยอดรวม <strong>16 เรื่อง</strong> · PMO แบ่งน้ำหนักรายฝ่ายรวม 15.98 (ปัดเศษเป็น 16.0)</div><div>SharePoint 10 ธ.ค. 2569 · รายละเอียด CAR เป็นคนละฐานกับยอดสรุปประจำปี</div><div>ตรวจ CAR PDF 32/32 และไฟล์แนบ 91/91 ผ่านตัวอ่านบน NB (QPFM-02-001 รอ DCC)</div><div>ผลป้องกันซ้ำยังต้องตรวจหลักฐานภาคสนามและ QMR อนุมัติ</div></div><div class="kpis"><div class="kpi"><b>16</b><span>Complaint รวม</span></div><div class="kpi"><b>2</b><span>ยืนยัน WI ใหม่ (L2)</span></div><div class="kpi"><b>0</b><span>Effective Verified</span></div></div></div>
  <div class="navtools"><input class="search" id="search" placeholder="ค้นหาเคส / ลูกค้า / CAR" aria-label="ค้นหาเคส">
  <div class="filterbar" id="filters"><button class="active" data-filter="all">ทั้งหมด</button><button data-filter="safety">Safety</button><button data-filter="production">Production</button><button data-filter="engineering">Engineering</button><button data-filter="service">Service</button></div></div>
- <nav class="caseList" id="caseList" aria-label="15 customer complaint cases"></nav>
+ <nav class="caseList" id="caseList" aria-label="CAR evidence case dossiers"></nav>
  <div class="sidebarFoot">อ่านอย่างเดียว · หลักฐานต้นฉบับอยู่บน Drive Internal Source · QMR เป็น Human Gate</div>
 </aside>
 <main class="main">
- <div class="topbar"><div><strong id="pageTitle">ภาพรวม 15 เหตุการณ์ติดตาม</strong><small id="pageSub">Intelligence Workflow · อ่านง่าย / คลิกหลักฐานเพื่อเจาะลึก</small></div>
+ <div class="topbar"><div><strong id="pageTitle">ภาพรวม Complaint 16 เรื่อง</strong><small id="pageSub">Intelligence Workflow · อ่านง่าย / คลิกหลักฐานเพื่อเจาะลึก</small></div>
  <div class="actions"><button class="action primary" id="auditorBtn">▤ ISO Auditor</button><button type="button" class="action" id="attachmentTwinBtn" title="เปิดหลักฐานทุกชั้นของเคสเดียวในหน้าเว็บเดียว">▤ One-Case Evidence</button><button type="button" class="action" id="riskBtn" title="Compliance Alert, การชี้เป้า และแผนตรวจซ้ำ">⚠ Alerts / WQ6</button><button class="action primary" id="summaryBtn">▣ สรุป QMR</button><button class="action" id="docTwinBtn">▧ WI / FORM Intelligence</button><button class="action" id="overviewBtn">◎ Intelligence Overview</button><button class="action" id="prevBtn">← ก่อนหน้า</button><button class="action" id="nextBtn">ถัดไป →</button><button class="action focus-button" id="focusBtn" title="ขยายพื้นที่แผนผังโดยซ่อนแถบซ้าย">⛶ ขยายผัง</button></div></div>
  <div class="legend"><span><i class="dot" style="background:#ff6c78"></i>Safety</span><span><i class="dot" style="background:#3ed5ef"></i>Production</span><span><i class="dot" style="background:#b19aff"></i>Engineering</span><span><i class="dot" style="background:#efbd6f"></i>Service</span><span>· คลิกชื่อโครงการเพื่อดูสาเหตุ มาตรการ และหลักฐานที่ QMR ต้องตรวจ</span></div>
  <section class="summary-view" id="summaryView" aria-label="QMR Executive Analysis" hidden><div id="summaryContent"></div></section>
@@ -651,15 +651,15 @@ $("modal").classList.add("open");$("modalClose").focus();
 }
 function drawOverview(){
 $("pageTitle").textContent="Customer Complaint 2026 · Network Architecture";
-$("pageSub").textContent="15 events · 4 risk domains · QMR / Evidence Gate · คลิก Node รายเคส";
+$("pageSub").textContent="Complaint 16 เรื่อง · 4 Risk Domains · คลิก CAR ที่มีหลักฐาน";
 const t=types,ns=[
 graphN("risk-safety",27,28,203,91,"DOMAIN-01 · HIGH RISK","Safety / Site","4 เหตุการณ์ · ควบคุมการเข้าพื้นที่ / การบาดเจ็บ","rose","4 INCIDENTS","summary","overview-hub"),
 graphN("risk-prod",1031,27,219,91,"DOMAIN-02 · QC","Production / QC","4 เหตุการณ์ · Defect / งานประกอบ","cyan","4 INCIDENTS","summary","overview-hub"),
 graphN("risk-service",273,490,210,90,"DOMAIN-03 · SERVICE","Service / Coordination","4 เหตุการณ์ · ลูกค้า / ส่งต่อ","amber","4 INCIDENTS","summary","overview-hub"),
 graphN("risk-eng",794,520,210,90,"DOMAIN-04 · ENGINEERING","Engineering / Material","2 เหตุการณ์ · Load / Material","violet","2 INCIDENTS","summary","overview-hub"),
-graphN("intake",284,180,208,104,"INTAKE · 15 EVENTS","Complaint Register","14 ในทะเบียนรวม + 1 ตุลาคมที่ยังไม่รวมใน Summary26","blue","SOURCE OF TRUTH","summary"),
-graphN("policy",531,28,235,111,"QMR CONTROL PLANE","System Change Gate","QP → WI / FORM → Actual Use → Effectiveness","teal","0 / 15 VERIFIED","summary","node-hub"),
-graphN("review",523,303,228,114,"CENTRAL INTELLIGENCE","Complaint Digital Twin","14 เคสตรวจ CAR/WI วันที่ 15 ต.ค. · 73 ความสัมพันธ์ (เคส 15 รอหลักฐานใหม่)","cyan","DRILL DOWN BY CASE","summary","node-hub"),
+graphN("intake",284,180,208,104,"INTAKE · "+pmoActualTotal+" COMPLAINTS","Summary26","ครบ "+pmoActualTotal+" เรื่อง · เจาะ CAR ได้ "+cases.length+" เรื่อง","blue","SOURCE OF TRUTH","summary"),
+graphN("policy",531,28,235,111,"QMR CONTROL PLANE","System Change Gate","QP → WI / FORM → Actual Use → Effectiveness","teal","0 / "+cases.length+" CAR VERIFIED","summary","node-hub"),
+graphN("review",523,303,228,114,"CENTRAL INTELLIGENCE","Complaint Digital Twin","ฐานวิเคราะห์ CAR '+cases.length+' เคส · เอกสาร WI/FORM และผลตรวจ","cyan","DRILL DOWN BY CASE","summary","node-hub"),
 graphN("ledger",768,346,212,98,"IMMUTABLE EVIDENCE","Document Lineage","48 ฉบับที่ตรวจ + Audit Reference ที่มา Internal Source","blue","READ-ONLY · PRIVATE","summary","node-done"),
 graphN("gate",535,445,217,105,"HUMAN DECISION","QMR Approval","ยังไม่รับรอง Effectiveness","rose","HUMAN GATE","summary","node-gate")
 ];
@@ -844,15 +844,15 @@ function intelDepartment(){
   if(!r)return '<div class="evidence-warning">ไม่พบแผนกนี้ในข้อมูล PMO</div>';
   const related=relatedCasesForDept(deptIndex,null);
   return complaintSourceNotice()+'<div class="evidence-hero"><span class="evidence-eyebrow">DEPARTMENT → EVIDENCE DRILLDOWN · PMO FINAL</span><h2>'+escapeHtml(r.name)+'</h2><p>คลิกดูเหตุการณ์ที่เชื่อมโยงกับเจ้าของกระบวนการ แล้วเข้าสู่ CAR, WI/FORM และผลการทวนสอบภายในเว็บเดียวกัน</p><div class="evidence-stats"><div class="evidence-stat"><b>'+pmoFmt(r.excelTotal)+'</b><small>เรื่องเทียบเท่าตาม PMO</small></div><div class="evidence-stat"><b>'+related.length+'</b><small>เหตุการณ์ที่พบชื่อฝ่ายในเจ้าของกระบวนการ (อ้างอิงคนละฐาน)</small></div><div class="evidence-stat"><b>0/15</b><small>Effectiveness Verified ทั้งโครงการ</small></div></div><button class="evidence-btn" data-intel-view="summary">← กลับ Executive KPI</button></div>'+deptNotice()+
-  '<h3>เหตุการณ์ที่เกี่ยวข้องจากการตรวจ CAR</h3>'+(related.length?'<div class="evidence-card-grid">'+related.map(evidenceCaseCard).join('')+'</div>':'<p class="evidence-warning">ยังไม่มีเหตุการณ์ที่ระบุฝ่ายนี้เป็น Process Owner ในทะเบียนวิเคราะห์ 15 เหตุการณ์ การไม่พบชื่อไม่ได้หมายความว่าฝ่ายนี้ไม่เกี่ยวข้องหรือไม่มีความรับผิดชอบตาม PMO</p>')+
+  '<h3>เหตุการณ์ที่เกี่ยวข้องจากการตรวจ CAR</h3>'+(related.length?'<div class="evidence-card-grid">'+related.map(evidenceCaseCard).join('')+'</div>':'<p class="evidence-warning">ยังไม่มี CAR ในฐานวิเคราะห์ที่ระบุฝ่ายนี้เป็น Process Owner การไม่พบชื่อไม่ได้หมายความว่าฝ่ายนี้ไม่เกี่ยวข้องหรือไม่มีความรับผิดชอบตาม PMO</p>')+
   '<div class="evidence-warning">ข้อมูล PMO อ้างอิง: '+escapeHtml(PMO.source_updated_at)+' · Source of Truth คือไฟล์ Summary26 จาก SharePoint · หน้านี้ไม่ตัดสินความผิดของหน่วยงาน</div>';
 }
 function intelMonth(){
   if(monthIndex===null||monthIndex<0||monthIndex>11)return '<div class="evidence-warning">เดือนไม่ถูกต้อง</div>';
   const related=cases.filter(c=>REGISTER_MONTH_BY_CASE[c.n-1]===monthIndex);
   const alloc=PMO.department_allocation.filter(d=>d.monthly[monthIndex]>0);
-  return complaintSourceNotice()+'<div class="evidence-hero"><span class="evidence-eyebrow">MONTH → INCIDENT EVIDENCE</span><h2>'+escapeHtml(PMO.months[monthIndex])+' 2569</h2><p>รายการข้อร้องเรียนตามเดือนที่บันทึกไว้ในทะเบียนเหตุการณ์ต้นฉบับ (อาจต่างจากเดือนในวันที่ที่พิมพ์ไว้บางแถว) คลิกเข้าอ่าน CAR และการแก้ไขได้</p><div class="evidence-stats"><div class="evidence-stat"><b>'+PMO.actual_case_counts[monthIndex]+'</b><small>เหตุการณ์จริงตาม Summary26</small></div><div class="evidence-stat"><b>'+related.length+'</b><small>เหตุการณ์ทะเบียนรวม 15 (รวม ต.ค. แล้ว)</small></div><div class="evidence-stat"><b>'+pmoFmt(PMO.excel_monthly_allocation_totals[monthIndex])+'</b><small>น้ำหนักรับผิดชอบรวม (PMO)</small></div></div><button class="evidence-btn" data-intel-view="summary">← กลับ Dashboard</button></div>'+
-  (related.length?'<div class="evidence-card-grid">'+related.map(evidenceCaseCard).join('')+'</div>':'<div class="evidence-warning">ไม่พบข้อร้องเรียนในเดือนนี้จากทะเบียนที่ตรวจแล้ว</div>')+
+  return complaintSourceNotice()+'<div class="evidence-hero"><span class="evidence-eyebrow">MONTH → INCIDENT EVIDENCE</span><h2>'+escapeHtml(PMO.months[monthIndex])+' 2569</h2><p>รายการข้อร้องเรียนตามเดือนที่บันทึกไว้ในทะเบียนเหตุการณ์ต้นฉบับ (อาจต่างจากเดือนในวันที่ที่พิมพ์ไว้บางแถว) คลิกเข้าอ่าน CAR และการแก้ไขได้</p><div class="evidence-stats"><div class="evidence-stat"><b>'+PMO.actual_case_counts[monthIndex]+'</b><small>เหตุการณ์จริงตาม Summary26</small></div><div class="evidence-stat"><b>'+related.length+'</b><small>CAR ที่มีรายละเอียดเชื่อมในฐานวิเคราะห์</small></div><div class="evidence-stat"><b>'+pmoFmt(PMO.excel_monthly_allocation_totals[monthIndex])+'</b><small>น้ำหนักรับผิดชอบรวม (PMO)</small></div></div><button class="evidence-btn" data-intel-view="summary">← กลับ Dashboard</button></div>'+
+  (related.length?'<div class="evidence-card-grid">'+related.map(evidenceCaseCard).join('')+'</div>':'<div class="evidence-warning">เดือนนี้มีเรื่องใน Summary26 ตามยอดรวมแล้ว แต่ยังไม่มี CAR รายการนั้นในฐานหลักฐานที่เปิดเจาะได้</div>')+
   '<h3>หน่วยงานที่มีน้ำหนักจัดสรรเดือนนี้</h3><div class="evidence-linkrow">'+alloc.map(d=>'<button class="evidence-btn" data-intel-dept="'+PMO.department_allocation.indexOf(d)+'">'+escapeHtml(d.name)+' · '+pmoFmt(d.monthly[monthIndex])+'</button>').join('')+'</div>'+deptNotice();
 }
 const CAR_ID_WARNINGS={"9":"ทะเบียนรวมระบุ CXD-088 แต่แท็บ กรกฎาคมและแฟ้มที่ตรวจเดิมระบุ CXD-097 (Top หินแอ่น) — รอ QMR ยืนยันเหตุการณ์","10":"ทะเบียนรวมระบุ CXD-097 แต่แท็บ กรกฎาคมและแฟ้มเดิมระบุ CXD-089 (งานผิวโต๊ะ) — ต้องสอบกลับกับโครงการ/ลูกค้า","12":"ทะเบียนรวมระบุ CXD-089 แต่แท็บ สิงหาคมและแฟ้มเดิมระบุ CXD-088 (Toyota) — รอ DCC ตรวจทะเบียน","14":"ทะเบียนรวม 17 พ.ย. ระบุ CXD-144 แต่ชีต ก.ย. ระบุ CXD-089; ยังต้องตรวจแฟ้มและประวัติการแก้ไขข้อมูล","15":"CXD-149 มีในทะเบียนรวมและ Summary26 แล้ว; ต้องตรวจ CAR, หลักฐานลูกค้ารับมอบและผลป้องกันซ้ำ"}; function caseIdentityNotice(c){const note=CAR_ID_WARNINGS[c.n];return note?'<div class="evidence-warning"><b>ต้องสอบกลับหมายเลข CAR:</b> '+escapeHtml(note)+'</div>':'';} function evidenceJourney(c){
@@ -875,11 +875,14 @@ function openMonth(i){
   monthIndex=i;deptIndex=null;returnDeptIndex=null;selected=null;view="month";location.hash="#month-"+i;render();
 }
 
-function complaintSourceNotice(){return '<div class="source-integrity" role="note"><b>SharePoint แก้ไขล่าสุด 17 พ.ย. 2569 · ตรวจข้อมูล 18 พ.ย.</b> — ทะเบียนรวมและ Summary26 มี <b>15 เหตุการณ์</b> รวม CXD-149 แล้ว · PMO จัดสรรน้ำหนัก 14.98 (Sale ต.ค. 1.00) · CAR ของ SC Tower, Toyota และ Sun Tower มีเลขขัดกัน รอ QMR/DCC ตรวจสอบ · <a href="'+escapeHtml(PMO.source_url)+'" target="_blank" rel="noopener noreferrer">ไฟล์ SharePoint ต้นทาง</a> · <b>Effectiveness Verified 0/15</b></div>';}
+function complaintSourceNotice(){
+ const linked=Number(PMO.detailed_register_count ?? cases.length);
+ return '<div class="source-integrity" role="note"><b>Customer Complaint ปี 2569: '+pmoActualTotal+' เรื่อง (ยอดรวมยืนยันแล้ว)</b> · การจัดสรรความรับผิดชอบ '+pmoFmt(PMO.allocation_equivalent_total)+' เรื่องเทียบเท่า (ปัดเศษเป็น '+pmoActualTotal+') · ข้อมูล PMO ตาม Summary26 วันที่ '+escapeHtml(String(PMO.source_updated_at||"").slice(0,10))+' · <a href="'+escapeHtml(PMO.source_url)+'" target="_blank" rel="noopener noreferrer">เปิดตาราง SharePoint</a> · CAR ที่ตรวจเชื่อมหลักฐานแล้ว '+linked+' เคส เป็นอีกฐานหนึ่งสำหรับวิเคราะห์ ไม่ใช่ยอด Complaint รวม</div>';
+}
 function popMonthlyTrend(){
  const vals=PMO.actual_case_counts, max=Math.max(1,...vals), X=i=>46+i*66, Y=v=>182-v/max*140;
- const points=vals.slice(0,10).map((v,i)=>X(i)+','+Y(v)).join(' ');
- return '<section class="pmo-panel pop-trend"><div class="pop-trend-head"><div><div class="pop-kicker">MONTHLY COMPLAINT TREND</div><h4>แนวโน้มข้อร้องเรียนรายเดือน</h4><p>เหตุการณ์ในทะเบียนรวมและ Summary26 ณ 17 พ.ย. นับ ต.ค. แล้ว · พ.ย.–ธ.ค. ยังไม่ยืนยันข้อมูล · ไม่ใช่ข้อมูลสด</p></div><span class="pop-unit">หน่วย: เรื่อง</span></div><svg viewBox="0 0 820 224" role="img" aria-label="แนวโน้มข้อร้องเรียนรายเดือน มีข้อมูลตัวเลขและปุ่มเจาะรายละเอียดในกราฟแท่งด้านล่าง"><g stroke="#dce6ed">'+[0,1,2,3,4,5].filter(v=>v<=max).map(v=>'<path d="M46 '+Y(v)+' H772"/><text x="25" y="'+(Y(v)+4)+'">'+v+'</text>').join('')+'</g><polyline class="pop-trend-line" pathLength="1" points="'+points+'"/>'+vals.map((v,i)=>i>=10?'<text x="'+X(i)+'" y="175" text-anchor="middle">รอยืนยัน</text><text x="'+X(i)+'" y="211" text-anchor="middle">'+escapeHtml(PMO.months[i])+'</text>':'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="#0e7490"/><text x="'+X(i)+'" y="'+(Y(v)-10)+'" text-anchor="middle">'+v+'</text><text x="'+X(i)+'" y="211" text-anchor="middle">'+escapeHtml(PMO.months[i])+'</text>').join('')+'</svg></section>';
+ const points=vals.map((v,i)=>X(i)+','+Y(v)).join(' ');
+ return '<section class="pmo-panel pop-trend"><div class="pop-trend-head"><div><div class="pop-kicker">MONTHLY COMPLAINT TREND</div><h4>แนวโน้มข้อร้องเรียนรายเดือน</h4><p>ยอด Complaint รายเดือนตาม Summary26 · รวม 16 เรื่อง · ปรับปรุงล่าสุด 10 ธ.ค. 2569</p></div><span class="pop-unit">หน่วย: เรื่อง</span></div><svg viewBox="0 0 820 224" role="img" aria-label="แนวโน้มข้อร้องเรียนรายเดือน มีข้อมูลตัวเลขและปุ่มเจาะรายละเอียดในกราฟแท่งด้านล่าง"><g stroke="#dce6ed">'+[0,1,2,3,4,5].filter(v=>v<=max).map(v=>'<path d="M46 '+Y(v)+' H772"/><text x="25" y="'+(Y(v)+4)+'">'+v+'</text>').join('')+'</g><polyline class="pop-trend-line" pathLength="1" points="'+points+'"/>'+vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="#0e7490"/><text x="'+X(i)+'" y="'+(Y(v)-10)+'" text-anchor="middle">'+v+'</text><text x="'+X(i)+'" y="211" text-anchor="middle">'+escapeHtml(PMO.months[i])+'</text>').join('')+'</svg></section>';
 }
 function renderPmoDashboard(){
  const sorted=pmoTotals,max=Math.max(...sorted.map(r=>r.excelTotal));
@@ -896,7 +899,7 @@ function renderPmoDashboard(){
  '<p class="pmo-explain">แผนกเดียวอาจรับงานร่วมกับแผนกอื่นในเรื่องเดียวกัน · ค่า 0 ไม่ได้แปลว่าไม่เคยมีส่วนเกี่ยวข้อง เพียงแต่ PMO ไม่จัดสรรน้ำหนักให้ในตารางนี้</p></section>';
  const monthly='<section class="pmo-panel"><h4>ร้องเรียนจริงกี่เรื่องในแต่ละเดือน <small>(จำนวนเหตุการณ์)</small></h4><div class="pmo-month-bars" role="group" aria-label="จำนวนเรื่องร้องเรียนจริงแต่ละเดือน">'+
  realMonths.map(x=>'<button type="button" class="pmo-month-bar" data-pmo-month="'+x.i+'" title="'+escapeHtml(x.label)+' '+x.n+' เรื่อง"><b>'+x.n+'</b><span class="pmo-month-pillar" style="height:'+(x.n>0?(x.n/Math.max(...PMO.actual_case_counts,1)*100):3)+'%;opacity:'+(x.n>0?1:.22)+'"></span><small>'+x.label+'</small></button>').join("")+
- '</div><p class="pmo-explain">มี.ค. 2 · เม.ย. 1 · พ.ค. 5 · ก.ค. 2 · ส.ค. 3 · ก.ย. 1 · ต.ค. 1 = 15 เหตุการณ์ (Summary26 รวม 15 แล้ว)</p></section>';
+ '</div><p class="pmo-explain">'+realMonths.filter(x=>x.n>0).map(x=>x.label+" "+x.n).join(" · ")+" = "+pmoActualTotal+" เรื่อง (Summary26)"+'</p></section>';
  const monthlyStack='<section class="pmo-panel pmo-wide"><h4>เดือนใด แผนกใดรับผิดชอบร่วมกัน <small>(แท่งซ้อน = น้ำหนักตาม PMO)</small></h4><div class="pmo-stacked-chart">'+
  hotMonths.map(o=>{const deps=sorted.filter(r=>r.monthly[o.i]>0);return '<div class="pmo-stacked-col"><strong>'+PMO.months[o.i]+'</strong><div class="pmo-stack-height">'+deps.map(r=>'<span title="'+escapeHtml(r.name)+': '+pmoFmt(r.monthly[o.i])+'" style="height:'+(r.monthly[o.i]/Math.max(...PMO.actual_case_counts,1)*100)+'%;background:'+pmoColorByName[r.name]+'"></span>').join("")+'</div><b>'+o.n+' เรื่อง</b><small>PMO '+pmoFmt(PMO.excel_monthly_allocation_totals[o.i])+'</small></div>'}).join("")+'</div><div class="pmo-legend">'+active.map(r=>'<span><i style="background:'+pmoColorByName[r.name]+'"></i>'+escapeHtml(r.name)+'</span>').join("")+'</div><p class="pmo-explain">สีแต่ละชั้นแทนสัดส่วนของแผนกในเดือนนั้น ความสูงทั้งแท่งแสดงจำนวนเรื่องเทียบเท่า (มีความคลาดเคลื่อน ±0.02 จากการปัดเศษ)</p></section>';
  const matrix='<section class="pmo-panel pmo-wide"><h4>ตารางสัดส่วนรายแผนก × รายเดือน <small>(PMO Final)</small></h4><div class="pmo-matrix-wrap"><table class="pmo-table"><thead><tr><th>หน่วยงาน</th>'+PMO.months.map((m,i)=>'<th data-month-column="'+i+'">'+m+'</th>').join("")+'<th>รวม</th></tr></thead><tbody>'+
@@ -904,11 +907,11 @@ function renderPmoDashboard(){
  r.monthly.map((n,i)=>'<td data-month-column="'+i+'" class="'+(n>0?'filled':'')+'" style="'+(n>0?'--heat:'+Math.min(.83,.17+n/2.7*.61):'')+'">'+(n>0?pmoFmt(n):'–')+'</td>').join("")+'<td class="pmo-rowtotal">'+pmoFmt(r.excelTotal)+'</td></tr>').join("")+
  '<tr class="pmo-totals"><th>รวมสัดส่วน PMO</th>'+PMO.excel_monthly_allocation_totals.map((v,i)=>'<td data-month-column="'+i+'">'+pmoFmt(v)+'</td>').join("")+'<td>'+pmoFmt(PMO.allocation_equivalent_total)+'</td></tr>'+
  '<tr class="pmo-actual"><th>จำนวนเรื่องจริง</th>'+PMO.actual_case_counts.map((v,i)=>'<td data-month-column="'+i+'">'+v+'</td>').join("")+'<td>'+pmoActualTotal+'</td></tr></tbody></table></div></section>';
- const warn='<div class="pmo-caution"><b>วิธีอ่านตัวเลขให้ถูก</b><p><strong>'+pmoActualTotal+' เรื่องจริง</strong> คือจำนวน Complaint ไม่ซ้ำ ส่วน <strong>'+sorted.slice(0,3).map(r=>pmoFmt(r.excelTotal)+' '+escapeHtml(r.name)).join(', ')+'</strong> คือผลรวมการแบ่งน้ำหนักความรับผิดชอบตาม PMO ไม่ใช่จำนวนเคสที่แผนกรับแบบนับเต็มเรื่อง ตารางต้นฉบับรวม 13.98 เพราะเศษทศนิยมปัดแล้ว และ <strong>ไม่สามารถสรุปจำนวนเคสที่ไม่ซ้ำของแต่ละแผนกจากตารางสรุปนี้เพียงอย่างเดียว</strong></p></div>';
+ const warn='<div class="pmo-caution"><b>วิธีอ่านตัวเลขให้ถูก</b><p><strong>'+pmoActualTotal+' เรื่องจริง</strong> คือจำนวน Complaint ไม่ซ้ำ ส่วน <strong>'+sorted.slice(0,3).map(r=>pmoFmt(r.excelTotal)+' '+escapeHtml(r.name)).join(', ')+'</strong> คือผลรวมการแบ่งน้ำหนักความรับผิดชอบตาม PMO ไม่ใช่จำนวนเคสที่แผนกรับแบบนับเต็มเรื่อง ตัวเลขสัดส่วนรายแผนกรวม '+pmoFmt(PMO.allocation_equivalent_total)+' เพราะการปัดเศษ ส่วนยอด Complaint รวมคือ '+pmoActualTotal+' เรื่อง และ <strong>ไม่สามารถสรุปจำนวนเคสที่ไม่ซ้ำของแต่ละแผนกจากตารางสรุปนี้เพียงอย่างเดียว</strong></p></div>';
  const html='<section id="pmo-department-dashboard" class="pmo-dashboard"><header class="pmo-header"><div><div class="pmo-eyebrow">SHAREPOINT SOURCE · SUMMARY26 · FINAL ตาม PMO</div><h3>'+pmoActualTotal+' ข้อร้องเรียน — แผนกใดรับผิดชอบเท่าไร ในเดือนไหน</h3><p>แสดงทั้งจำนวนเรื่องจริงและการแบ่งสัดส่วนของแผนกอย่างชัดเจน แยกจากเกณฑ์ระดับ CAR</p></div><div class="pmo-header-tag">ปี 2569</div></header>'+
  tiles+popMonthlyTrend()+'<div class="pmo-layout">'+rank+monthly+monthlyStack+
  '<section class="pmo-panel pmo-wide"><h4>เจาะรายละเอียดรายเดือน <small>เลือกแท่งเดือนหรือหัวตาราง</small></h4><div id="pmo-month-detail" class="pmo-month-detail"></div></section>'+matrix+'</div>'+warn+
- '<div class="pmo-source">อ้างอิง: <a href="'+escapeHtml(PMO.source_url)+'" target="_blank" rel="noopener noreferrer">SharePoint · ตาราง Customer Complain 2569_Updated.xlsx / Summary26</a> (ต้องมีสิทธิ์เข้าถึง) · SharePoint แก้ไขต้นทางล่าสุด '+(PMO.source_updated_at?new Date(PMO.source_updated_at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'ยังไม่ทราบวันที่')+' · ตรวจ SharePoint ฉบับปรับปรุง 17 พ.ย. 2569 · ไม่ใช่จำนวน CAR หรือระดับ Effectiveness</div></section>';
+ '<div class="pmo-source">อ้างอิง: <a href="'+escapeHtml(PMO.source_url)+'" target="_blank" rel="noopener noreferrer">SharePoint · ตาราง Customer Complain 2569_Updated.xlsx / Summary26</a> (ต้องมีสิทธิ์เข้าถึง) · SharePoint แก้ไขต้นทางล่าสุด '+(PMO.source_updated_at?new Date(PMO.source_updated_at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'ยังไม่ทราบวันที่')+' · อ้างอิงตาราง Summary26 ล่าสุด ไม่ใช่จำนวน CAR หรือระดับ Effectiveness</div></section>';
  return html.replace('</section>', '</section>');
 }
 function insertPmo(){
@@ -923,18 +926,18 @@ function insertPmo(){
 function renderAnalytics(){
  const target=$("analyticsDashboard");if(!target)return;
  const tile=(heading,subtitle,content,wide=false)=>'<section class="chart-card'+(wide?" chart-wide":"")+'"><h4>'+heading+'</h4><p class="chart-sub">'+subtitle+'</p>'+content+'</section>';
- const inner='<div class="analytics-intro"><div><div class="analytics-overline">EXECUTIVE DATA VISUALIZATION · 15 EVENTS</div><h3>ข้อร้องเรียน 4 ประเภท และรูปแบบความเสี่ยงเกิดซ้ำ</h3><p>แยกสถานะการปิด CAR, การเปลี่ยน WI และความซ้ำเชิงระบบ เพื่อไม่ให้นับ “ปิดฟอร์มแล้ว” เท่ากับ “ป้องกันการเกิดซ้ำได้แล้ว”</p></div><div class="analytics-stat">4 <span>ประเภทหลัก</span> <small>15 เหตุการณ์</small></div></div>'+
+ const inner='<div class="analytics-intro"><div><div class="analytics-overline">EXECUTIVE DATA VISUALIZATION · '+pmoActualTotal+' COMPLAINTS</div><h3>ข้อร้องเรียน 4 ประเภท และรูปแบบความเสี่ยงเกิดซ้ำ</h3><p>แยกสถานะการปิด CAR, การเปลี่ยน WI และความซ้ำเชิงระบบ เพื่อไม่ให้นับ “ปิดฟอร์มแล้ว” เท่ากับ “ป้องกันการเกิดซ้ำได้แล้ว”</p></div><div class="analytics-stat">4 <span>ประเภทหลัก</span> <small>CAR วิเคราะห์ '+cases.length+' เคส</small></div></div>'+
  '<div class="chart-grid">'+
  tile("สัดส่วนประเภทข้อร้องเรียน","แบ่งตามความเสี่ยงหลัก แต่ละเคสนับครั้งเดียว",chartDonut())+
  tile("สถานะปิด CAR ในทะเบียน","สถานะจากแฟ้ม CAR เดิมและรายการที่ต้องสอบกลับ",chartClosure())+
  tile("ระดับหลักฐาน QMR","ระดับ L2/L1/L0 จากหลักฐานเดิม และ HOLD สำหรับเลข CAR ไม่ตรงหรือยังไม่ตรวจ",chartLevel())+
- tile("จาก Complaint ไปถึง Effectiveness","ตัวหาร 15 เหตุการณ์ (15 เหตุการณ์ในทะเบียนรวมล่าสุด)",chartFunnel())+
+ tile("จาก Complaint ไปถึง Effectiveness","วิเคราะห์เฉพาะ '+cases.length+' CAR ที่มีรายละเอียด · ยอด Complaint รวม '+pmoActualTotal+' เรื่อง",chartFunnel())+
  tile("รูปแบบจุดอ่อนของระบบงานที่สัมพันธ์กัน","วิเคราะห์ความคล้ายกันข้ามเคส · คลิกหมายเลขเพื่อเปิด Workflow",chartPatterns(),true)+
  tile("Cross-case Control Matrix","Heatmap: ความเชื่อมโยงของปัญหาเชิงระบบ ไม่ใช่การเกิดซ้ำที่ยืนยันแล้ว",chartMatrix(),true)+
  '</div>'+
  '<div class="chart-recurrence"><div class="recurrence-evidence"><div class="recurrence-caption">หลักฐานเกิดซ้ำหลังปิด CAR</div><strong>ยังไม่สามารถยืนยันได้</strong><p>ต้องพิสูจน์ว่าเหตุการณ์ใหม่เกิด <b>หลังวันใช้มาตรการ</b> และเป็น Failure Mode ที่มาตรการนั้นควรป้องกันได้ จึงจะสรุป CAR Effectiveness ไม่ผ่าน</p></div>'+
  '<div class="recurrence-evidence secondary"><div class="recurrence-caption">โครงการที่มีมากกว่า 1 ประเด็น</div><strong>SC Tower · งาน Top และงานผิว</strong><p>SC Tower มีทั้งปัญหาโครงสร้างรับน้ำหนักและงานผิว เป็นหลาย Defect ในโครงการเดียวกัน ไม่ใช่ข้อพิสูจน์ว่า Defect แบบเดียวเกิดซ้ำ</p><button type="button" data-chart-case="9">Top หินแอ่น</button> <button type="button" data-chart-case="10">งานผิวโต๊ะ</button></div></div>'+
- '<div class="chart-caption">ที่มา: 14 เคสทะเบียนรวม + 1 เคสเดือน ต.ค. (รอรับรอง) + QMR CAR Audit + Controlled Document Lineage (ตรวจถึง 15 ต.ค. 2569) · กราฟวิเคราะห์โดยจัดประเภทตามความเสี่ยงและจุดควบคุม · ไม่ใช่ทะเบียนการเกิดซ้ำอย่างเป็นทางการ</div>';
+ '<div class="chart-caption">ที่มา: Summary26 ยืนยันยอด '+pmoActualTotal+' เรื่อง + QMR CAR Audit '+cases.length+' เคสในชุดหลักฐาน + Controlled Document Lineage · กราฟวิเคราะห์โดยจัดประเภทตามความเสี่ยงและจุดควบคุม · ไม่ใช่ทะเบียนการเกิดซ้ำอย่างเป็นทางการ</div>';
  target.innerHTML=inner;
 insertPmo();
  target.querySelectorAll("[data-chart-case]").forEach(el=>el.addEventListener("click",()=>openCase(Number(el.dataset.chartCase))));
@@ -961,12 +964,12 @@ return '<article class="qmr-card" style="--status:'+met.color+'">'+
 }).join("");
 }
 function renderSummary(){
-$("pageTitle").textContent="QMR Executive Analysis · 15 เหตุการณ์ติดตาม";
+$("pageTitle").textContent="QMR Executive Analysis · Complaint "+pmoActualTotal+" เรื่อง";
 $("pageSub").textContent="อะไรทำได้แล้ว · อะไรต้องทบทวน · ทบทวน WI / FORM / จุดควบคุมอะไร";
 const groups=["L2","L1","L0","HOLD"];
 const kpiCounts=Object.fromEntries(groups.map(k=>[k,cases.filter(c=>c.level===k).length]));
 const markup='<div class="summary-inner">'+complaintSourceNotice()+
-'<header class="summary-hero"><div><span class="sum-eyebrow">QUALITY MANAGEMENT REVIEW · NOV 2026</span><h2>วิเคราะห์แนวทางการปิด CAR เชื่อมกระบวนการ และ WI Form</h2><p>คำถาม QMR: ถ้างานชนิดเดียวกันเกิดอีกในวันพรุ่งนี้ แม้เปลี่ยนพนักงานหรือเปลี่ยนทีม Supplier ระบบ WI, FORM, Spec, Checkpoint หรือ Approval Gate จะบังคับไม่ให้ผิดซ้ำได้อย่างไร? KYT / ประชุม / เน้นย้ำ ไม่ใช่ข้อยืนยันว่าป้องกันได้</p></div><div class="qmr-seal"><b>0 / 15</b><span>ยังไม่มีเคสที่หลักฐานครบถึง<br>Effectiveness Verified</span></div></header>'+
+'<header class="summary-hero"><div><span class="sum-eyebrow">QUALITY MANAGEMENT REVIEW · DEC 2026</span><h2>วิเคราะห์แนวทางการปิด CAR เชื่อมกระบวนการ และ WI Form</h2><p>คำถาม QMR: ถ้างานชนิดเดียวกันเกิดอีกในวันพรุ่งนี้ แม้เปลี่ยนพนักงานหรือเปลี่ยนทีม Supplier ระบบ WI, FORM, Spec, Checkpoint หรือ Approval Gate จะบังคับไม่ให้ผิดซ้ำได้อย่างไร? KYT / ประชุม / เน้นย้ำ ไม่ใช่ข้อยืนยันว่าป้องกันได้</p></div><div class="qmr-seal"><b>0 / '+cases.length+'</b><span>เฉพาะ CAR ที่มีข้อมูลตรวจ<br>Effectiveness Verified</span></div></header>'+
 '<div class="sum-kpis"><div class="sum-kpi verified"><span class="big" style="color:#78e6c5">'+kpiCounts.L2+'</span><span class="label">ปรับ WI แล้ว รอตรวจผลจริง</span><span class="desc">Leo Inter Design และ Klass Langsuan — รอตรวจผลใช้งานจริง</span></div>'+
 '<div class="sum-kpi review"><span class="big" style="color:#ffc28c">'+kpiCounts.L1+'</span><span class="label">มีแผน รอพิสูจน์มาตรการ</span><span class="desc">มี RCA หรือแผนแล้ว แต่ยังขาด Control ที่ยืนยันได้</span></div>'+
 '<div class="sum-kpi missing"><span class="big" style="color:#ff9fa7">'+kpiCounts.L0+'</span><span class="label">หลักฐานป้องกันซ้ำยังไม่ครบ</span><span class="desc">ต้องสร้าง/ยืนยัน Gate ที่บังคับปฏิบัติ</span></div>'+
@@ -976,7 +979,7 @@ const markup='<div class="summary-inner">'+complaintSourceNotice()+
  ['L0','L1','L2','L3','L4','HOLD'].map(code=>'<div class="level-guide-item"><strong>'+escapeHtml(levelShort(code))+'</strong><span>'+escapeHtml(levelLong(code))+'</span><small>'+code+'</small></div>').join('')+
  '</div><p>ระดับ L3 และ L4 ยังไม่มีโครงการใดผ่านจากหลักฐานที่ตรวจ ณ วันวิเคราะห์</p></div>'+
 '<div class="analytics-root" id="analyticsDashboard"></div>'+'<div class="summary-tool"><div><h3>สรุปตามชื่อโครงการ / ลูกค้า</h3><div class="aside">ทุกเคสมีสิ่งที่ทำได้แล้ว สิ่งที่ต้องทบทวน และการทดสอบก่อนปิด</div></div><div class="summary-controls">'+
-[['all','ทั้งหมด 15'],['L2','ปรับ WI แล้ว'],['L1','รอพิสูจน์มาตรการ'],['L0','หลักฐานยังไม่ครบ'],['HOLD','ตรวจเลข CAR']].map(([key,l])=>'<button class="summary-filter'+(summaryFilter===key?' active':'')+'" data-summary-filter="'+key+'">'+l+'</button>').join("")+'</div></div>'+
+[['all','CAR มีข้อมูล '+cases.length],['L2','ปรับ WI แล้ว'],['L1','รอพิสูจน์มาตรการ'],['L0','หลักฐานยังไม่ครบ'],['HOLD','ตรวจเลข CAR']].map(([key,l])=>'<button class="summary-filter'+(summaryFilter===key?' active':'')+'" data-summary-filter="'+key+'">'+l+'</button>').join("")+'</div></div>'+
 groups.filter(k=>summaryFilter==="all"||k===summaryFilter).map(k=>{
  const g=summaryMeta[k],count=kpiCounts[k];
  return '<section class="qmr-group"><div class="qmr-group-head"><div><h4 style="color:'+g.color+'">'+escapeHtml(g.title)+'</h4><p>'+escapeHtml(g.desc)+'</p></div><span class="qmr-group-count">'+count+' เคส</span></div><div class="qmr-cards">'+summaryCards(k)+'</div></section>';
@@ -1168,7 +1171,7 @@ function renderIntelligence(){
  const c=find(selected)||find(1);
  const title=view==="department"?"Complaint / แผนก · "+(PMO.department_allocation[deptIndex]?.name||""):view==="month"?"Complaint / เดือน · "+PMO.months[monthIndex]:view==="overview"?"ภาพรวม Intelligence Workflow":view==="docs"?"WI / FORM Intelligence · "+projectTitle(c):projectTitle(c)+" · วิเคราะห์และตัดสิน CAR";
  $("pageTitle").textContent=title;
- $("pageSub").textContent=(view==="department"||view==="month")?"คลิกไล่ข้อมูลจากผลรวม → เหตุการณ์ → CAR → WI/FORM → การทวนสอบ":view==="overview"?"15 เหตุการณ์ติดตาม · แบ่งตามกระบวนการ · คลิกเจาะโครงการ":view==="docs"?"เอกสารที่เกี่ยวข้อง · ผลตรวจ · สิ่งที่ต้องยืนยัน":c.car+" · "+levelLong(c.level)+" · QMR Human Gate";
+ $("pageSub").textContent=(view==="department"||view==="month")?"คลิกไล่ข้อมูลจากผลรวม → เหตุการณ์ → CAR → WI/FORM → การทวนสอบ":view==="overview"?""+pmoActualTotal+" เรื่องรวมตาม Summary26 · CAR มีรายละเอียด "+cases.length+" เคส · คลิกเจาะ":view==="docs"?"เอกสารที่เกี่ยวข้อง · ผลตรวจ · สิ่งที่ต้องยืนยัน":c.car+" · "+levelLong(c.level)+" · QMR Human Gate";
  root.innerHTML='<div class="intel-content">'+(view==="department"?intelDepartment():view==="month"?intelMonth():view==="overview"?intelOverview():caseIdentityNotice(c)+view==="docs"?evidenceJourney(c)+evidenceAttachmentAudit(c)+intelDocPage(c):caseIdentityNotice(c)+evidenceJourney(c)+evidenceAttachmentAudit(c)+intelCase(c))+'</div>';
  $("intelView").scrollTop=0;
 }
@@ -1246,6 +1249,6 @@ reduced.addEventListener('change',()=>{if(reduced.matches){frames.forEach(x=>{ca
 <script src="./source-assurance-20261119.js?v=20261119-masterconflict"></script>
 <script src="./risk-weekly-v1.js?v=20261119-dynamic-week"></script>
 <script src="./platform-context-v1.js?v=20261119-p1"></script>
-<script src="./platform-alerts-v1.js?v=20261216-qmr-count-16"></script>
+<script src="./platform-alerts-v1.js?v=20261216-pmo16-final"></script>
 <script src="./case-dossier-v1.js?v=20261119-signoff"></script>
 </body></html>
