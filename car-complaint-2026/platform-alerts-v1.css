@@ -41,3 +41,8 @@
 #riskView .ptk-intake-steps b,#riskView .ptk-intake-steps small{display:block}
 #riskView .ptk-intake-steps small{color:#a56d37;font-size:10px;margin-top:5px}
 @media(max-width:700px){#riskView .ptk-intake-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#riskView .ptk-data-compare{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 14px;margin:12px 0;border:1px solid #deb16a;border-left:4px solid #c88929;border-radius:9px;background:#fff9ed;color:#5e482c;font-size:12px}
+#riskView .ptk-data-compare>b{font-weight:800;margin-right:5px}
+#riskView .ptk-data-compare>span{padding:5px 9px;background:#fff;border:1px solid #edd5a9;border-radius:6px;font-weight:650}
+#riskView .ptk-data-compare>small{width:100%;color:#816a49;font-size:11px}

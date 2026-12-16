@@ -75,20 +75,31 @@ function buildAlerts(){
  const kpi=Number(sv.kpi_preliminary),target=Number(sv.target);
  if(Number.isFinite(kpi)&&Number.isFinite(target)&&kpi>target){
   put("KPI-PTK06","high","Performance",
-   "PTK_06 เบื้องต้น "+kpi+" สูงกว่าเป้าหมาย "+target+" ("+(kpi-target)+" เคส)",
+   "PTK_06 ฐานตรวจเดิม "+kpi+" เทียบเป้า "+target+" ("+(kpi-target)+" เคส) · ยอดล่าสุดต้องรอ QMR รับรองหลัง Summary26/ทะเบียนกระทบยอด",
    "QMR / MD / Process Owners","9.1.2, 9.1.3, 9.3",
    "ทบทวน Pareto สาเหตุข้ามฝ่าย วาง Preventive Control และรับรองเกณฑ์นับ",
    "Approved KPI rule + action effectiveness trend",7,null,kpi-target);
  }
  const feed=P.ingestion||{};
  if(feed.source_quality_status==="REQUIRES_OWNER_REVIEW"||
-    feed.source_months_reconcile===false||feed.register_complete===false){
+    feed.source_months_reconcile===false||feed.register_complete===false||
+    Number(feed.summary26_minus_register||0)!==0){
   const n=Number(feed.pending_incomplete_count||0);
-  put("INTAKE-SOURCE-QUALITY","high","Input Reconciliation",
-    "Complaint Intake สำเร็จ แต่มี "+n+" แถวข้อมูลยังไม่ครบ หรือ PMO/ทะเบียนยังไม่กระทบยอด",
-    "CXD / PMO / QMR","7.5, 9.1.3",
-    "รับเรื่องเข้าคิว Pending ก่อน แล้วให้เจ้าของแก้เดือน/รายละเอียดและจัดสรร PMO โดยไม่เขียนทับทะเบียน",
-    "Controlled source row + month-weight crosscheck + reviewer receipt",9,null,Math.max(1,n));
+  const registered=Number(feed.register_count||0);
+  const reported=Number(feed.summary26_reported_count);
+  const diff=Number(feed.summary26_minus_register||0);
+  const thaiMonth=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  const monthText=(feed.summary_month_discrepancies||[]).map(m=>{
+    const label=thaiMonth[Number(m.month)-1]||"เดือน "+m.month;
+    return label+" ทะเบียน "+m.registered+" / Summary "+m.summary_count;
+  }).join("; ");
+  const message=Number.isFinite(reported)
+    ?"Summary26 "+reported+" เรื่อง / ทะเบียน "+registered+" เรื่อง (ส่วนต่าง "+diff+")"+(monthText?" · "+monthText:"")
+    :"Complaint Intake มี "+n+" แถวที่ต้องทวนสอบ หรือ PMO กับทะเบียนยังไม่กระทบยอด";
+  put("INTAKE-SOURCE-QUALITY","high","Input Reconciliation",message,
+    "CXD / Sale Support / PMO / QMR","7.5, 8.2.1, 9.1.3",
+    "ตรวจเหตุการณ์เดือนที่ต่าง: ถ้าเป็น Complaint ใหม่ให้ลงทะเบียนจริงและเชื่อม CAR; ถ้าเป็นสูตร/ยอดผิดให้แก้ Summary26 ด้วย Change Log โดยเจ้าของข้อมูล ห้ามสร้างเคสสมมติ",
+    "Original event row OR approved Summary26 correction + monthly reconciliation receipt",9,null,Math.max(1,Math.abs(diff),n));
  }
  const known=Number(feed.audited_case_count??cases.length),source=Number(feed.register_count??known);
  if(source>known){
@@ -110,6 +121,25 @@ function buildAlerts(){
  return out;
 }
 window.PTK_BUILD_ALERTS=buildAlerts;
+function updateSourceBanner(){
+ const note=document.querySelector(".source-sync-note"),feed=P.ingestion||{};
+ if(!note||!feed.last_source_snapshot)return;
+ const sourceDate=String(feed.last_source_snapshot).slice(0,10);
+ const summary=Number(feed.summary26_reported_count),register=Number(feed.register_count||0);
+ const hasSummary=Number.isFinite(summary),delta=hasSummary?summary-register:0;
+ const approved=feed.source_quality_status==="RECONCILED"&&delta===0;
+ note.innerHTML='<b>DATA CHECK · '+e(P.assessed_at||"ล่าสุด")+'</b>'+
+  '<div>SharePoint แก้ไขล่าสุด '+e(sourceDate)+' · ทะเบียน <strong>'+e(register)+
+  '</strong> / Summary26 <strong>'+e(hasSummary?summary:"รอตรวจ")+'</strong>'+
+  (approved?' · กระทบยอดตรงกัน':' · <strong>HOLD: ส่วนต่าง '+e(delta)+'</strong>')+'</div>'+
+  '<div>สถานะทะเบียน DONE '+e(feed.owner_reported_done_count??"—")+
+  ' · ยังไม่ระบุ DONE '+e(feed.owner_status_pending_count??"—")+
+  ' (สถานะของเจ้าของงาน ไม่ใช่ QMR Effectiveness)</div>'+
+  '<div>CAR PDF 32 และไฟล์แนบ 91 เป็นผลตรวจสอบหลักฐานรอบ 19 พ.ย. ไม่ใช่การรับรอง CAR ปัจจุบัน</div>'+
+  '<div>'+(approved?'ข้อมูลรับเข้าตรงกัน':"แจ้งเจ้าของข้อมูลตรวจทะเบียน/สูตร Summary26 ก่อนรับรอง KPI")+
+  ' · เอกสารต้นฉบับอยู่บน SharePoint และ Human Gate ยังมีผล</div>';
+}
+updateSourceBanner();
 const alertButton=document.getElementById('riskBtn');
 if(alertButton){const n=buildAlerts().length;alertButton.textContent='⚠ Alerts ('+n+') / WQ6';alertButton.title=n+' source-backed exception candidates and prevention targets';}
 let selected="all",query="";
@@ -137,11 +167,19 @@ function render(){
  const alerts=buildAlerts();
  const n=kind=>alerts.filter(a=>a.severity===kind).length;
  const impacted=alerts.reduce((sum,a)=>sum+a.affected,0);
+ const ing=P.ingestion||{};
+ const nreg=Number(ing.register_count||0),nsum=Number(ing.summary26_reported_count);
+ const nDiff=Number.isFinite(nsum)?nsum-nreg:0;
  section.innerHTML='<header><h3>Intelligence Alerts · Exception & Action Targeting</h3>'+
  '<p>กฎตรวจหลักฐานและความเสี่ยงจาก Snapshot ล่าสุด ไม่ใช่การออก NC ตาม ISO โดย AI</p></header>'+
  '<div class="ptk-alert-body"><div class="ptk-alert-metrics">'+
  [['Open Findings',alerts.length],['Critical',n("critical")],['High',n("high")],['Affected items',impacted]].map(x=>
  '<div><small>'+e(x[0])+'</small><strong>'+e(x[1])+'</strong></div>').join("")+'</div>'+
+ '<div class="ptk-data-compare"><b>Source Reconciliation</b><span>ทะเบียน '+e(nreg)+' เรื่อง</span>'+
+ '<span>Summary26 '+e(Number.isFinite(nsum)?nsum:"รอข้อมูล")+' เรื่อง</span>'+
+ '<span>ส่วนต่าง '+e(nDiff)+' เรื่อง</span><small>Snapshot '+e(String(ing.last_source_snapshot||"").slice(0,10))+
+ ' · DONE '+e(ing.owner_reported_done_count??"—")+' / ยังไม่ระบุ DONE '+e(ing.owner_status_pending_count??"—")+
+ ' · KPI ต้องยืนยันแยก</small></div>'+
  '<div class="ptk-alert-notice"><b>การตัดสิน:</b> Evidence Gap / Potential Nonconformity เท่านั้น ไม่สรุปเป็น Official NC จนกว่า Auditor/QMR จะตรวจ'+
  ' · CAR 32/32 และ Attachment 91/91 เป็น Traceability QA ไม่ใช่ผลป้องกันซ้ำ</div>'+
  ((P.ingestion?.unclassified_case_ids||[]).length?
