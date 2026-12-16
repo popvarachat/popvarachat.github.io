@@ -876,8 +876,7 @@ function openMonth(i){
 }
 
 function complaintSourceNotice(){
- const linked=Number(PMO.detailed_register_count ?? cases.length);
- return '<div class="source-integrity" role="note"><b>Customer Complaint ปี 2569: '+pmoActualTotal+' เรื่อง (ยอดรวมยืนยันแล้ว)</b> · การจัดสรรความรับผิดชอบ '+pmoFmt(PMO.allocation_equivalent_total)+' เรื่องเทียบเท่า (ปัดเศษเป็น '+pmoActualTotal+') · ข้อมูล PMO ตาม Summary26 วันที่ '+escapeHtml(String(PMO.source_updated_at||"").slice(0,10))+' · <a href="'+escapeHtml(PMO.source_url)+'" target="_blank" rel="noopener noreferrer">เปิดตาราง SharePoint</a> · CAR ที่ตรวจเชื่อมหลักฐานแล้ว '+linked+' เคส เป็นอีกฐานหนึ่งสำหรับวิเคราะห์ ไม่ใช่ยอด Complaint รวม</div>';
+ return '<div class="source-integrity" role="note"><b>Customer Complaint ปี 2569: '+pmoActualTotal+' เรื่อง (ยอดรวมยืนยันแล้ว)</b> · การจัดสรรความรับผิดชอบ '+pmoFmt(PMO.allocation_equivalent_total)+' เรื่องเทียบเท่า (ปัดเศษเป็น '+pmoActualTotal+') · ข้อมูล PMO ตาม Summary26 วันที่ '+escapeHtml(String(PMO.source_updated_at||"").slice(0,10))+' · <a href="'+escapeHtml(PMO.source_url)+'" target="_blank" rel="noopener noreferrer">เปิดตาราง SharePoint</a> · รายการ CAR และการทวนสอบ Effectiveness เปิดตรวจในหมวด Evidence แยกต่างหากจากยอด Complaint รวม</div>';
 }
 function popMonthlyTrend(){
  const vals=PMO.actual_case_counts, max=Math.max(1,...vals), X=i=>46+i*66, Y=v=>182-v/max*140;
